@@ -1,0 +1,59 @@
+- summary: Verify user can login with valid admin credentials
+  label: login-admin-success
+  priority: P0
+  tags: [auth, login, admin]
+  steps:
+    - Navigate to the application url
+    - Verify the login page is displayed with heading "Autonomous Finance Platform"
+    - Enter login credentials of admin
+    - Enter password for admin
+    - Click "Continue"
+    - Verify redirect to dashboard
+    - Verify "Dashboard" page title is displayed
+
+- summary: Verify user can login with valid analyst credentials
+  label: login-analyst-success
+  priority: P0
+  tags: [auth, login, analyst]
+  steps:
+    - Navigate to the application url
+    - Verify the login page is displayed
+    - Enter login credentials of analyst
+    - Enter password for analyst
+    - Click "Continue"
+    - Verify redirect to dashboard
+    - Verify the sidebar displays user name and role
+
+- summary: Verify login fails with invalid email
+  label: login-invalid-email
+  priority: P1
+  tags: [auth, login, negative]
+  steps:
+    - Navigate to the application url
+    - Enter an invalid email address format without @
+    - Enter any valid password
+    - Click "Continue"
+    - Verify error message "Invalid email or password." is displayed
+
+- summary: Verify login fails with invalid password
+  label: login-invalid-password
+  priority: P1
+  tags: [auth, login, negative]
+  steps:
+    - Navigate to the application url
+    - Enter login credentials of admin
+    - Enter an incorrect password that does not match
+    - Click "Continue"
+    - Verify error message "Invalid email or password." is displayed
+
+- summary: Verify login fails with empty email field
+  label: login-empty-email
+  priority: P2
+  tags: [auth, login, boundary]
+  steps:
+    - Navigate to the application url
+    - Verify the Email field contains pre-filled analyst@demo.local
+    - Clear the Email field completely
+    - Enter any valid password
+    - Click "Continue"
+    - Verify error message "Invalid email or password." is displayed

@@ -1,0 +1,65 @@
+- summary: Verify AR page displays invoice aging buckets and DSO
+  label: ar-aging-display
+  priority: P0
+  tags: [ar, aging, invoices]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Accounts Receivable" in the left sidebar
+    - Verify the page heading "Accounts receivable" is displayed
+    - Verify aging bucket cards are displayed with labels "Current", "1–30", "31–60", "61–90", "90+", "DSO"
+    - Verify each aging bucket displays a monetary value in format like "$X,XXX"
+    - Verify DSO bucket displays value in format like "Xd"
+
+- summary: Verify AR page displays invoice table with all columns
+  label: ar-invoice-table
+  priority: P0
+  tags: [ar, invoices, table]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Accounts Receivable" in the left sidebar
+    - 'Verify invoice table is displayed with columns: "Invoice", "Customer", "Due", "Open balance", "Status", "Risk"'
+    - Verify at least one invoice row is displayed in the table
+    - Verify invoice number is displayed in the "Invoice" column
+    - Verify customer name is displayed in the "Customer" column
+    - Verify due date is displayed in the "Due" column
+    - Verify open balance is displayed in currency format in "Open balance" column
+    - Verify invoice status is displayed in "Status" column
+
+- summary: Verify analyst can score invoice risk
+  label: ar-score-risk
+  priority: P1
+  tags: [ar, risk-scoring, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Accounts Receivable" in the left sidebar
+    - Verify invoice table is displayed
+    - Click "Score" button for the first invoice in the table
+    - Verify the risk score is updated in the "Risk" column with percentage value
+    - Verify risk score is displayed in format like "X%" (e.g., "50%", "75%")
+
+- summary: Verify analyst can send reminder for invoice
+  label: ar-send-reminder
+  priority: P1
+  tags: [ar, reminders, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Accounts Receivable" in the left sidebar
+    - Verify invoice table is displayed with at least one invoice
+    - Click "Remind" button for the first invoice in the table
+    - Verify success message "Reminder queued or simulated — check audit log." is displayed
+
+- summary: Verify viewer role cannot see Score and Remind action buttons
+  label: ar-viewer-readonly
+  priority: P1
+  tags: [ar, rbac, viewer, readonly]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Click "Accounts Receivable" in the left sidebar
+    - Verify invoice table is displayed
+    - Verify the "Score" button is not displayed for any invoice row
+    - Verify the "Remind" button is not displayed for any invoice row

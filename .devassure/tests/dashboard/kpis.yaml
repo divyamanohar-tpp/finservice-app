@@ -1,0 +1,48 @@
+- summary: Verify dashboard displays KPIs after successful login
+  label: dashboard-kpis-display
+  priority: P0
+  tags: [dashboard, kpis, happy-path]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Verify redirect to dashboard
+    - Verify the page heading "Dashboard" is displayed
+    - Verify KPI card for "DSO (proxy)" is displayed with value in format like "Xd"
+    - Verify KPI card for "Match rate" is displayed with percentage value
+    - Verify KPI card for "Open AR" is displayed with currency value
+    - Verify KPI card for "Exceptions" is displayed with numeric value
+    - Verify KPI card for "Close cycle (est.)" is displayed with value in format like "Xh"
+    - Verify KPI card for "Pending tasks" is displayed with numeric value
+
+- summary: Verify dashboard displays revenue vs expenses chart
+  label: dashboard-chart-display
+  priority: P1
+  tags: [dashboard, chart, data-visualization]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Verify redirect to dashboard
+    - Verify the chart section with heading "Revenue vs expenses" is displayed
+    - Verify chart contains bar visualization for revenue and expenses data
+
+- summary: Verify dashboard is accessible to admin user
+  label: dashboard-admin-access
+  priority: P1
+  tags: [dashboard, rbac, admin]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of admin
+    - Verify redirect to dashboard
+    - Verify the page heading "Dashboard" is displayed
+    - Verify all KPI cards are visible
+
+- summary: Verify dashboard is accessible to viewer user
+  label: dashboard-viewer-access
+  priority: P1
+  tags: [dashboard, rbac, viewer]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Verify redirect to dashboard
+    - Verify the page heading "Dashboard" is displayed
+    - Verify all KPI cards are visible with same data as analyst

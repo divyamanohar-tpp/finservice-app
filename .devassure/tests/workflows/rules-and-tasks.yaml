@@ -1,0 +1,65 @@
+- summary: Verify workflows page displays rules and tasks sections
+  label: workflows-layout
+  priority: P0
+  tags: [workflows, rules, tasks]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Verify the page heading "Workflows" is displayed
+    - Verify "Evaluate rules" button is displayed
+    - Verify "Rules" table section is displayed with columns "Name", "Trigger", "Enabled"
+    - Verify "Tasks" table section is displayed with columns "Task", "Assignee", "Status"
+
+- summary: Verify analyst can evaluate workflow rules
+  label: workflows-evaluate-rules
+  priority: P0
+  tags: [workflows, evaluate, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Verify "Evaluate rules" button is displayed
+    - Click "Evaluate rules" button
+    - Verify a message is displayed indicating tasks were created
+    - Verify the message shows the count of created tasks (e.g., "Created X task(s)")
+    - Verify the tasks table is updated with newly created tasks
+
+- summary: Verify rules table displays workflow rules
+  label: workflows-rules-table
+  priority: P1
+  tags: [workflows, rules, table]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Verify rules table is displayed
+    - Verify at least one rule is displayed in the table
+    - Verify rule name is displayed in "Name" column
+    - Verify trigger event is displayed in "Trigger" column (e.g., "invoice_overdue", "match_exception")
+    - Verify enabled status is displayed in "Enabled" column as "Yes" or "No"
+
+- summary: Verify tasks table displays workflow tasks
+  label: workflows-tasks-table
+  priority: P1
+  tags: [workflows, tasks, table]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Verify tasks table is displayed
+    - Verify task details are displayed in columns "Task", "Assignee", "Status"
+    - Verify each task shows a title or description
+    - Verify assignee name is displayed or shows "—" if unassigned
+    - Verify task status is displayed (e.g., "PENDING", "IN_PROGRESS", "COMPLETED")
+
+- summary: Verify viewer cannot evaluate rules
+  label: workflows-viewer-readonly
+  priority: P1
+  tags: [workflows, rbac, viewer]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Click "Workflows" in the left sidebar
+    - Verify "Evaluate rules" button is not displayed
+    - Verify rules and tasks tables are displayed in read-only mode

@@ -1,0 +1,63 @@
+- summary: Verify navigation sidebar displays all pages
+  label: navigation-all-pages
+  priority: P1
+  tags: [navigation, sidebar]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Verify the left sidebar is displayed with "Autonomous Finance Operations" header
+    - Verify navigation links are displayed for: "Dashboard", "Transactions", "Reconciliation", "Accounts Receivable", "Reports", "Workflows", "Data sources", "AI Copilot"
+    - Verify all navigation links have corresponding icons
+    - Verify the current page link is highlighted as active
+
+- summary: Verify user can navigate between pages using sidebar
+  label: navigation-page-transitions
+  priority: P1
+  tags: [navigation, page-transitions]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Accounts Receivable" in the left sidebar
+    - Verify the AR page is displayed
+    - Click "Transactions" in the left sidebar
+    - Verify the Transactions page is displayed
+    - Click "Reports" in the left sidebar
+    - Verify the Reports page is displayed
+
+- summary: Verify user can logout from the application
+  label: logout-functionality
+  priority: P0
+  tags: [auth, logout]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Verify the sidebar displays user information section with name and role
+    - Verify "Sign out" button is displayed at the bottom of the sidebar
+    - Click "Sign out" button
+    - Verify redirect to login page
+    - Verify login page is displayed with empty email and password fields
+
+- summary: Verify user can toggle between light and dark mode
+  label: theme-toggle
+  priority: P2
+  tags: [theme, appearance]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Verify the theme toggle button is displayed in the sidebar
+    - Verify the current theme is displayed (Light mode or Dark mode)
+    - Click the theme toggle button
+    - Verify the theme switches to the opposite mode
+    - Verify the application UI updates with the new theme colors
+    - Verify the toggle button label updates to reflect the new theme option
+
+- summary: Verify user cannot access pages without authentication
+  label: auth-required-redirect
+  priority: P0
+  tags: [auth, security]
+  steps:
+    - Navigate to the application url
+    - Verify the login page is displayed (no prior login)
+    - Verify user cannot directly access /dashboard without logging in
+    - Verify user cannot directly access /ar without logging in
+    - Verify redirect to login page occurs when trying to access protected routes

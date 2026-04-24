@@ -1,0 +1,63 @@
+- summary: Verify transactions page displays all transactions in table
+  label: transactions-table-display
+  priority: P0
+  tags: [transactions, table]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Transactions" in the left sidebar
+    - Verify the page heading "Transactions" is displayed
+    - Verify the transactions table is displayed with columns: "Date", "Description", "Counterparty", "Amount", "Source", "Status", "Risk"
+    - Verify at least one transaction row is displayed
+    - Verify each column displays appropriate data (date in YYYY-MM-DD format, amount with currency)
+
+- summary: Verify user can filter transactions by status
+  label: transactions-filter-by-status
+  priority: P1
+  tags: [transactions, filter]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Transactions" in the left sidebar
+    - Verify the status dropdown is displayed with options: "All", "Open", "Matched", "Exception", "Review"
+    - Select "OPEN" from the status dropdown
+    - Click "Apply" button
+    - Verify only transactions with status "OPEN" are displayed in the table
+
+- summary: Verify user can search transactions by description
+  label: transactions-search
+  priority: P1
+  tags: [transactions, search]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Transactions" in the left sidebar
+    - Enter a search term in the search field
+    - Click "Apply" button
+    - Verify the table is updated to show only matching transactions
+    - Verify the matching transactions display the search term in their description or counterparty
+
+- summary: Verify analyst can use natural language queries to filter transactions
+  label: transactions-nl-query
+  priority: P1
+  tags: [transactions, ai, natural-language]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Transactions" in the left sidebar
+    - Verify the "Natural language → filters" section is displayed
+    - Enter a natural language query like "unmatched transactions over 10000"
+    - Click "Run" button
+    - Verify the transactions table is updated with results matching the query criteria
+
+- summary: Verify viewer cannot see natural language query section
+  label: transactions-viewer-readonly
+  priority: P1
+  tags: [transactions, rbac, viewer]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Click "Transactions" in the left sidebar
+    - Verify the transactions table is displayed
+    - Verify the "Natural language → filters" section is not displayed
+    - Verify search and status filter are still available in read-only mode

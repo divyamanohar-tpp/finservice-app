@@ -1,0 +1,67 @@
+- summary: Verify copilot page displays chat interface
+  label: copilot-chat-interface
+  priority: P0
+  tags: [copilot, chat, ai]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "AI Copilot" in the left sidebar
+    - Verify the page heading "AI Copilot" is displayed
+    - Verify the chat message area is displayed
+    - Verify the textarea for input is displayed with placeholder text
+    - Verify the "Send" button is displayed
+
+- summary: Verify analyst can send message to copilot
+  label: copilot-send-message
+  priority: P0
+  tags: [copilot, chat, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "AI Copilot" in the left sidebar
+    - Verify the textarea contains default text "Why is our match rate below 100%?"
+    - Click "Send" button
+    - Verify user message appears in the chat with "user" label
+    - Verify assistant response is displayed with "assistant" label
+    - Verify the message area scrolls to show the latest message
+
+- summary: Verify analyst can draft rules from intent
+  label: copilot-draft-rule
+  priority: P1
+  tags: [copilot, rules, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "AI Copilot" in the left sidebar
+    - Verify "Draft rule from intent" button is displayed
+    - Click "Draft rule from intent" button
+    - Enter a rule description in the prompt dialog
+    - Confirm the dialog
+    - Verify success message is displayed indicating draft rule was created
+    - Verify message suggests opening Workflows to enable the rule
+
+- summary: Verify analyst can generate monthly reports from copilot
+  label: copilot-generate-reports
+  priority: P1
+  tags: [copilot, reports, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "AI Copilot" in the left sidebar
+    - Verify "Generate monthly reports" button is displayed
+    - Click "Generate monthly reports" button
+    - Verify success message "Reports generated — see Reports tab." is displayed
+    - Verify user can navigate to Reports page to see generated reports
+
+- summary: Verify viewer cannot see copilot draft and generation buttons
+  label: copilot-viewer-readonly
+  priority: P1
+  tags: [copilot, rbac, viewer]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Click "AI Copilot" in the left sidebar
+    - Verify chat interface is displayed
+    - Verify "Draft rule from intent" button is not displayed
+    - Verify "Generate monthly reports" button is not displayed
+    - Verify user can still view chat history but cannot send messages or use advanced features

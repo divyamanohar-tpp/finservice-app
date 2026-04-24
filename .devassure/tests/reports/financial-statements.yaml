@@ -1,0 +1,49 @@
+- summary: Verify reports page displays report snapshots list
+  label: reports-snapshots-display
+  priority: P0
+  tags: [reports, snapshots]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reports" in the left sidebar
+    - Verify the page heading "Reports" is displayed
+    - Verify "Snapshots" section with list of report snapshots is displayed
+    - Verify each report snapshot displays report type, entity name, and period dates
+
+- summary: Verify analyst can generate monthly financial reports
+  label: reports-generate
+  priority: P0
+  tags: [reports, generation, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reports" in the left sidebar
+    - Verify the "Generate last month" button is displayed
+    - Click "Generate last month" button
+    - Verify success message is displayed indicating reports are being generated
+    - Verify the snapshots list is updated with new report entries
+
+- summary: Verify user can view report drill-down details
+  label: reports-drill-down
+  priority: P1
+  tags: [reports, drill-down]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reports" in the left sidebar
+    - Verify at least one report snapshot is displayed in the list
+    - Click on a report snapshot to select it
+    - Verify the drill-down panel displays JSON data for the selected report
+    - Verify the report data is formatted as valid JSON in a code block
+
+- summary: Verify viewer cannot generate reports
+  label: reports-viewer-readonly
+  priority: P1
+  tags: [reports, rbac, viewer]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Click "Reports" in the left sidebar
+    - Verify the "Generate last month" button is not displayed
+    - Verify report snapshots are still displayed in read-only mode
+    - Verify user can still select and view drill-down details

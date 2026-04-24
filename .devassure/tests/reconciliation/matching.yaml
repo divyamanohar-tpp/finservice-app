@@ -1,0 +1,89 @@
+- summary: Verify reconciliation page displays match groups and exceptions
+  label: reconciliation-layout
+  priority: P0
+  tags: [reconciliation, matching]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reconciliation" in the left sidebar
+    - Verify the page heading "Reconciliation" is displayed
+    - Verify "Run match scan" button is displayed
+    - Verify "Match groups" table section is displayed
+    - Verify "Exception queue" table section is displayed
+
+- summary: Verify analyst can run match scan
+  label: reconciliation-run-scan
+  priority: P0
+  tags: [reconciliation, scan, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reconciliation" in the left sidebar
+    - Click "Run match scan" button
+    - Verify a success message is displayed indicating scan completion or queuing
+    - Verify the match groups or exception data is loaded and displayed
+
+- summary: Verify match groups table displays suggestions with confidence
+  label: reconciliation-match-groups
+  priority: P1
+  tags: [reconciliation, matching, table]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reconciliation" in the left sidebar
+    - Verify match groups table contains columns "Lines", "Confidence", "Method", "Status"
+    - Verify each match group row displays transaction details
+    - Verify confidence is displayed as percentage value
+    - Verify method is displayed (e.g. "RULE_BASED", "AI_ASSISTED")
+    - Verify status is displayed (e.g. "SUGGESTED", "CONFIRMED")
+
+- summary: Verify analyst can confirm a suggested match
+  label: reconciliation-confirm-match
+  priority: P1
+  tags: [reconciliation, matching, confirm]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reconciliation" in the left sidebar
+    - Verify at least one match group with status "SUGGESTED" is displayed
+    - Click "Confirm" button for the first suggested match group
+    - Verify the match group status changes or is updated
+    - Verify the table is refreshed
+
+- summary: Verify analyst can reject a suggested match
+  label: reconciliation-reject-match
+  priority: P1
+  tags: [reconciliation, matching, reject]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reconciliation" in the left sidebar
+    - Verify at least one match group with status "SUGGESTED" is displayed
+    - Click "Reject" button for the first suggested match group
+    - Verify the match group is removed or status changes
+    - Verify the table is refreshed
+
+- summary: Verify exceptions table displays unmatched transactions
+  label: reconciliation-exceptions
+  priority: P1
+  tags: [reconciliation, exceptions, table]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Reconciliation" in the left sidebar
+    - Verify exception queue table contains columns "Description", "Amount", "Source", "Status"
+    - Verify transactions marked as exceptions are displayed with their details
+    - Verify exception status is displayed (e.g. "EXCEPTION", "REVIEW")
+
+- summary: Verify viewer cannot confirm or reject matches
+  label: reconciliation-viewer-readonly
+  priority: P1
+  tags: [reconciliation, rbac, viewer]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Click "Reconciliation" in the left sidebar
+    - Verify "Run match scan" button is not displayed
+    - Verify match groups table is displayed
+    - Verify "Confirm" and "Reject" buttons are not displayed for any match group
+    - Verify exception queue table is displayed in read-only mode

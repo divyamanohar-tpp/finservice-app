@@ -1,0 +1,67 @@
+- summary: Verify ingestion page displays file upload and mock ERP sync sections
+  label: ingestion-layout
+  priority: P0
+  tags: [ingestion, file-upload, erp-sync]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Data sources" in the left sidebar
+    - Verify the page heading "Data ingestion" is displayed
+    - Verify the "File upload" section is displayed with icon
+    - Verify the "Mock ERP" section is displayed with icon
+    - Verify file input is displayed in the "File upload" section
+    - Verify "Import" button is displayed and is disabled when no file is selected
+
+- summary: Verify analyst can upload a CSV file
+  label: ingestion-upload-csv
+  priority: P1
+  tags: [ingestion, file-upload, csv]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Data sources" in the left sidebar
+    - Select a valid CSV file from the file system using the file input
+    - Verify the "Import" button becomes enabled
+    - Click the "Import" button
+    - Verify success message "Import complete." is displayed
+    - Verify the ingestion jobs table is displayed
+
+- summary: Verify analyst can trigger mock ERP sync
+  label: ingestion-erp-sync
+  priority: P1
+  tags: [ingestion, erp-sync, analyst-action]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Data sources" in the left sidebar
+    - Verify "Mock ERP" section is displayed
+    - Click "Sync now" button in the Mock ERP section
+    - Verify success message "Mock ERP sync complete." is displayed
+    - Verify data sources are displayed or updated in the sources table
+
+- summary: Verify viewer cannot upload files or sync ERP data
+  label: ingestion-viewer-readonly
+  priority: P1
+  tags: [ingestion, rbac, viewer]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Click "Data sources" in the left sidebar
+    - Verify the text "View only — sign in as analyst to upload." is displayed in the File upload section
+    - Verify file input is not displayed
+    - Verify "Import" button is not displayed
+    - Verify "Sync now" button is not displayed
+    - Verify "Sources" table is still displayed
+
+- summary: Verify ingestion jobs table displays recent jobs
+  label: ingestion-jobs-table
+  priority: P1
+  tags: [ingestion, jobs, table]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Data sources" in the left sidebar
+    - Verify "Ingestion jobs" table is displayed with columns "Created", "Status", "Records", "Error"
+    - Verify at least one job record is displayed in the table
+    - Verify job status is displayed (e.g. "COMPLETED", "PENDING", "FAILED")
+    - Verify number of records processed is displayed as numeric value
