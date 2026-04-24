@@ -10,6 +10,7 @@ import { ReconciliationPage } from "./pages/ReconciliationPage";
 import { ARPage } from "./pages/ARPage";
 import { ReportsPage } from "./pages/ReportsPage";
 import { WorkflowsPage } from "./pages/WorkflowsPage";
+import { RuleBuilderPage } from "./pages/RuleBuilderPage";
 import { CopilotPage } from "./pages/CopilotPage";
 import { IngestionPage } from "./pages/IngestionPage";
 
@@ -41,6 +42,7 @@ function AppRoutes() {
         <Route path="/ar" element={<ARPage />} />
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/workflows" element={<WorkflowsPage />} />
+        <Route path="/workflows/builder" element={<RuleBuilderPage />} />
         <Route path="/ingestion" element={<IngestionPage />} />
         <Route path="/copilot" element={<CopilotPage />} />
       </Route>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { DataTable, type Column } from "../components/DataTable";
@@ -62,13 +63,21 @@ export function WorkflowsPage() {
           <p className="mt-1 text-sm text-zinc-500">Rules, approvals, and exception-driven tasks.</p>
         </div>
         {canWrite && (
-          <button
-            type="button"
-            onClick={() => void evaluate()}
-            className="rounded-lg border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-medium dark:bg-zinc-900"
-          >
-            Evaluate rules
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/workflows/builder"
+              className="rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-white"
+            >
+              Visual rule builder
+            </Link>
+            <button
+              type="button"
+              onClick={() => void evaluate()}
+              className="rounded-lg border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-medium dark:bg-zinc-900"
+            >
+              Evaluate rules
+            </button>
+          </div>
         )}
       </div>
 

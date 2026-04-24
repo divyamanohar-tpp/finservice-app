@@ -4,6 +4,7 @@ import { WorkflowTaskStatus, Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { writeAudit } from "../lib/audit.js";
+import { transactionMatchesVisualPredicates } from "../services/visualRuleEval.js";
 
 export const workflowsRouter = Router();
 workflowsRouter.use(requireAuth);
@@ -165,6 +166,29 @@ workflowsRouter.post("/evaluate", requireRole("ADMIN", "ANALYST"), async (req, r
             title: `Review unmatched txn ${t.externalRef ?? t.id.slice(0, 8)}`,
             description: rule.name,
             payload: { transactionId: t.id, ruleId: rule.id },
+          },
+        });
+        created++;
+      }
+    } else if (rule.triggerEvent === "VISUAL_RULE") {
+      const cond = rule.conditions as {
+        combinator?: string;
+        predicates?: { field: string; op: string; value: string | number }[];
+      };
+      const preds = cond.predicates ?? [];
+      const comb = cond.combinator === "OR" ? "OR" : "AND";
+      const actions = rule.actions as { createTask?: boolean; assignToName?: string };
+      if (!preds.length || !actions?.createTask) continue;
+
+      const txs = await prisma.transaction.findMany({ where: { tenantId }, take: 300 });
+      for (const t of txs) {
+        if (!transactionMatchesVisualPredicates(t, preds, comb)) continue;
+        await prisma.workflowTask.create({
+          data: {
+            tenantId,
+            title: `${rule.name}: ${t.externalRef ?? t.id.slice(0, 8)}`,
+            description: `Assign to ${actions.assignToName ?? "queue"}`,
+            payload: { transactionId: t.id, ruleId: rule.id, visualRule: true },
           },
         });
         created++;
