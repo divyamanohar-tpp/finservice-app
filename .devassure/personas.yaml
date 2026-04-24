@@ -1,0 +1,35 @@
+# Personas for Autonomous Finance Platform (finance ops SPA)
+# Roles mirror JWT roles in the app: ADMIN, ANALYST, VIEWER.
+# Seeded demo accounts (same password for all): see README — map to test_data.yaml users keys below.
+
+admin:
+  description: >
+    Tenant administrator with ADMIN role. Can run ingestion (CSV/XLSX upload, mock ERP sync),
+    reconciliation scans and match confirm/reject, AR payments and reminders and risk rescoring,
+    financial report generation, workflow rule create/update and task transitions, copilot
+    actions that draft rules or reports, and view audit logs. Signs in at /login with the
+    admin persona user from test data.
+  age_group: 35-50
+  gender: F
+  region: USA
+
+analyst:
+  description: >
+    Finance operations analyst with ANALYST role. Same write scope as admin for day-to-day
+    operations (transactions NL query, classification, matching, AR, reports, workflows,
+    ingestion, ERP mock sync, copilot) but use for tests that should not assume tenant-wide
+    admin-only scenarios. Signs in at /login with the analyst persona user from test data.
+  age_group: 25-40
+  gender: M
+  region: USA
+
+viewer:
+  description: >
+    Read-only user with VIEWER role. May open dashboard KPIs and charts, browse transactions
+    and reconciliation views, AR aging and invoice tables, report snapshots, workflow lists,
+    and use AI Copilot chat; must not see or use destructive controls (no upload, no match
+    confirm, no payments, no report generate, no workflow evaluate). Signs in at /login with
+    the viewer persona user from test data.
+  age_group: 30-55
+  gender: F
+  region: UK

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-surface: oklch(0.99 0.002 264);
+  --color-surface-2: oklch(0.96 0.01 264);
+  --color-border: oklch(0.9 0.01 264);
+  --color-accent: oklch(0.55 0.18 250);
+  --color-accent-hover: oklch(0.48 0.2 250);
+}
+
+.dark {
+  --color-surface: oklch(0.16 0.02 264);
+  --color-surface-2: oklch(0.22 0.025 264);
+  --color-border: oklch(0.3 0.03 264);
+  --color-accent: oklch(0.72 0.14 250);
+  --color-accent-hover: oklch(0.78 0.12 250);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: oklch(0.25 0.02 264);
+}
+
+.dark body {
+  color: oklch(0.92 0.01 264);
+}
