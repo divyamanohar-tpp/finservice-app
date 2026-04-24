@@ -7,6 +7,7 @@
     - Login with valid credentials of analyst
     - Click "Workflows" in the left sidebar
     - Verify the page heading "Workflows" is displayed
+    - Verify "Visual rule builder" link is displayed
     - Verify "Evaluate rules" button is displayed
     - Verify "Rules" table section is displayed with columns "Name", "Trigger", "Enabled"
     - Verify "Tasks" table section is displayed with columns "Task", "Assignee", "Status"
@@ -53,13 +54,14 @@
     - Verify assignee name is displayed or shows "—" if unassigned
     - Verify task status is displayed (e.g., "PENDING", "IN_PROGRESS", "COMPLETED")
 
-- summary: Verify viewer cannot evaluate rules
+- summary: Verify viewer cannot evaluate rules or access rule builder
   label: workflows-viewer-readonly
   priority: P1
-  tags: [workflows, rbac, viewer]
+  tags: [workflows, rbac, viewer, access-control]
   steps:
     - Navigate to the application url
     - Login with valid credentials of viewer
     - Click "Workflows" in the left sidebar
+    - Verify "Visual rule builder" link is not displayed
     - Verify "Evaluate rules" button is not displayed
     - Verify rules and tasks tables are displayed in read-only mode

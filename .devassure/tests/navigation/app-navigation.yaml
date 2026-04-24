@@ -6,7 +6,7 @@
     - Navigate to the application url
     - Login with valid credentials of analyst
     - Verify the left sidebar is displayed with "Autonomous Finance Operations" header
-    - Verify navigation links are displayed for: "Dashboard", "Transactions", "Reconciliation", "Accounts Receivable", "Reports", "Workflows", "Data sources", "AI Copilot"
+    - 'Verify navigation links are displayed for: "Dashboard", "Transactions", "Reconciliation", "Accounts Receivable", "Reports", "Workflows", "Data sources", "AI Copilot"'
     - Verify all navigation links have corresponding icons
     - Verify the current page link is highlighted as active
 

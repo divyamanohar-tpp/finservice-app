@@ -1,0 +1,81 @@
+- summary: Verify analyst can edit condition node field, operator, and value
+  label: rule-builder-edit-condition
+  priority: P1
+  tags: [rule-builder, condition-editing, analyst]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Verify default condition node with "Amount > 10000" is displayed on canvas
+    - Click on the field dropdown in the amount condition node
+    - Select "Status" from the dropdown
+    - Verify the field changed to "Status"
+    - Click on the operator dropdown in the status condition node
+    - Select "=" from the operator dropdown
+    - Click on the value input field
+    - Clear the existing value
+    - Enter "OPEN"
+    - Verify condition node displays "Status = OPEN"
+
+- summary: Verify analyst can drag nodes from palette onto canvas
+  label: rule-builder-drag-nodes
+  priority: P1
+  tags: [rule-builder, drag-drop, analyst]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Drag "Condition" block from the palette onto the canvas to the right of existing nodes
+    - Verify new condition node appears on canvas
+    - Verify new condition has default values (Amount > 0)
+    - Drag "AND" block from the palette onto the canvas
+    - Verify new AND logic node appears on canvas
+
+- summary: Verify analyst can reset rule to default example
+  label: rule-builder-reset-example
+  priority: P1
+  tags: [rule-builder, reset, analyst]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Change the rule name to "Custom rule name"
+    - Drag additional nodes onto the canvas to modify the flow
+    - Click "Reset example" button
+    - Verify rule name is reverted to "Large unmatched → assign to analyst"
+    - Verify default flow with 5 nodes is restored
+    - Verify canvas shows the original node configuration
+
+- summary: Verify THEN action node allows editing assignee and task creation
+  label: rule-builder-then-node-editing
+  priority: P1
+  tags: [rule-builder, then-action, settings]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Click on the "Assign to" input field in the THEN node
+    - Clear existing value
+    - Enter "Senior Analyst Queue"
+    - Verify the value is updated in the node
+    - Verify the checkbox "Create workflow task" is checked by default
+    - Uncheck the checkbox
+    - Verify checkbox state is updated in the node display
+
+- summary: Verify user can connect nodes with handles by dragging edges
+  label: rule-builder-node-connections
+  priority: P2
+  tags: [rule-builder, connections, drag-drop]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Verify existing nodes have visible connection handles (dots on nodes)
+    - Verify edges connect IF node to condition nodes
+    - Verify AND node has multiple input handles
+    - Verify edges flow from AND node to THEN node

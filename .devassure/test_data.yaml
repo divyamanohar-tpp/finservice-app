@@ -31,7 +31,7 @@
 #   test_otp: 2345
 
 default:
-  url: http://localhost:5173/
+  url: http://localhost:5174/
   users:
     admin:
       user_name: admin@demo.local

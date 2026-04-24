@@ -1,0 +1,81 @@
+- summary: Verify viewer cannot edit or save visual rules
+  label: rule-builder-viewer-readonly
+  priority: P1
+  tags: [rule-builder, rbac, viewer, access-control]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of viewer
+    - Click "Workflows" in the left sidebar
+    - Verify "Visual rule builder" link is not displayed
+    - Navigate directly to "/workflows/builder"
+    - Verify "View only — sign in as analyst or admin to edit and save." message is displayed
+    - Verify "Rule name" input field is read-only or disabled
+    - Verify "Save rule" button is not displayed
+    - Verify "Reset example" button is not displayed
+    - Verify canvas is not draggable
+
+- summary: Verify rule name field accepts custom names
+  label: rule-builder-custom-rule-names
+  priority: P2
+  tags: [rule-builder, rule-naming]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Clear the rule name field
+    - Enter "Invoice Amount > 50000 & Status = OPEN"
+    - Click "Save rule" button
+    - Verify rule is saved with the custom name
+    - Navigate back to "/workflows"
+    - Verify the rule appears in table with name "Invoice Amount > 50000 & Status = OPEN"
+
+- summary: Verify visual rule creates tasks when evaluated
+  label: rule-builder-evaluate-integration
+  priority: P1
+  tags: [rule-builder, evaluate, integration, workflow]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Change rule name to "Integration test rule with amount 5000"
+    - Verify condition node has Amount > 10000 by default
+    - Click "Save rule" button
+    - Verify rule is saved successfully
+    - Navigate back to "/workflows"
+    - Verify the new rule "Integration test rule with amount 5000" appears with trigger "VISUAL_RULE" and enabled "No"
+    - Note: Rule will not automatically create tasks until enabled and evaluated (tested separately)
+
+- summary: Verify field dropdown shows all available condition fields
+  label: rule-builder-condition-fields
+  priority: P2
+  tags: [rule-builder, condition-fields]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Click on the field dropdown in the first condition node
+    - Verify "Amount" option is displayed
+    - Verify "Status" option is displayed
+    - Verify "Source" option is displayed
+    - Select "Status"
+    - Verify selected field displays "Status"
+
+- summary: Verify operator dropdown shows appropriate operators for amount field
+  label: rule-builder-amount-operators
+  priority: P2
+  tags: [rule-builder, operators]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Click on the operator dropdown in the amount condition node
+    - Verify ">" (greater than) option is displayed
+    - Verify "<" (less than) option is displayed
+    - Verify "=" (equals) option is displayed
+    - Verify "≠" (not equals) option is displayed
+    - Verify "≥" (greater or equal) option is displayed
+    - Verify "≤" (less or equal) option is displayed

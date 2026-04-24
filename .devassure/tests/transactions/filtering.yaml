@@ -7,7 +7,7 @@
     - Login with valid credentials of analyst
     - Click "Transactions" in the left sidebar
     - Verify the page heading "Transactions" is displayed
-    - Verify the transactions table is displayed with columns: "Date", "Description", "Counterparty", "Amount", "Source", "Status", "Risk"
+    - 'Verify the transactions table is displayed with columns: "Date", "Description", "Counterparty", "Amount", "Source", "Status", "Risk"'
     - Verify at least one transaction row is displayed
     - Verify each column displays appropriate data (date in YYYY-MM-DD format, amount with currency)
 
@@ -19,7 +19,7 @@
     - Navigate to the application url
     - Login with valid credentials of analyst
     - Click "Transactions" in the left sidebar
-    - Verify the status dropdown is displayed with options: "All", "Open", "Matched", "Exception", "Review"
+    - 'Verify the status dropdown is displayed with options: "All", "Open", "Matched", "Exception", "Review"'
     - Select "OPEN" from the status dropdown
     - Click "Apply" button
     - Verify only transactions with status "OPEN" are displayed in the table

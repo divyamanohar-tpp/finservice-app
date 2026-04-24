@@ -1,0 +1,77 @@
+- summary: Verify analyst can save a complete visual rule
+  label: rule-builder-save-rule-success
+  priority: P0
+  tags: [rule-builder, save, analyst, api-integration]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Change rule name to "Test visual rule creation"
+    - Click "Save rule" button
+    - Verify success message is displayed saying "Rule saved (disabled by default). Enable it on the Workflows page when ready."
+    - Close the success message
+    - Navigate back to "/workflows"
+    - Verify the newly created rule "Test visual rule creation" appears in the rules table
+    - Verify the rule has trigger event "VISUAL_RULE"
+    - Verify the rule is disabled by default (Enabled column shows "No")
+
+- summary: Verify analyst cannot save rule without THEN block
+  label: rule-builder-save-no-then-error
+  priority: P1
+  tags: [rule-builder, validation, negative]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Remove the THEN action node by right-clicking on it and selecting delete
+    - Click "Save rule" button
+    - Verify error message is displayed "Add a THEN block to save the rule."
+
+- summary: Verify analyst cannot save rule without conditions connected to THEN
+  label: rule-builder-save-no-conditions-error
+  priority: P1
+  tags: [rule-builder, validation, negative]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Remove all condition nodes by right-clicking on each and selecting delete
+    - Remove all edges connecting conditions to the AND/THEN nodes
+    - Click "Save rule" button
+    - Verify error message is displayed "Connect at least one IF condition to the THEN block."
+
+- summary: Verify empty rule name defaults to "Visual rule" on save
+  label: rule-builder-empty-name-default
+  priority: P2
+  tags: [rule-builder, rule-naming]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Clear the rule name field completely
+    - Click "Save rule" button
+    - Verify rule is saved successfully
+    - Verify success message is displayed
+    - Navigate back to "/workflows"
+    - Verify the rule appears in table with default name "Visual rule"
+
+- summary: Verify amount values with commas are coerced correctly
+  label: rule-builder-amount-coercion
+  priority: P2
+  tags: [rule-builder, amount-handling]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Click on the value input in the amount condition node
+    - Clear the value
+    - Enter "100,000"
+    - Click "Save rule" button
+    - Verify rule is saved successfully
+    - Navigate back to "/workflows"
+    - Verify rule is saved and appears in the rules table

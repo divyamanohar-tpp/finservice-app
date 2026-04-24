@@ -1,0 +1,68 @@
+- summary: Verify analyst can navigate to visual rule builder
+  label: rule-builder-navigation
+  priority: P0
+  tags: [rule-builder, navigation, analyst]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Verify "Visual rule builder" link is displayed
+    - Click "Visual rule builder" link
+    - Verify redirect to "/workflows/builder"
+    - Verify page heading "Visual rule builder" is displayed
+
+- summary: Verify rule builder UI elements are displayed correctly
+  label: rule-builder-ui-layout
+  priority: P1
+  tags: [rule-builder, ui, analyst]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Verify "Rule name" input field is displayed
+    - Verify "Reset example" button is displayed
+    - Verify "Save rule" button is displayed
+    - Verify "Drag onto canvas" palette section is displayed with IF, Condition, AND, THEN blocks
+    - Verify drag-and-drop canvas is displayed
+    - Verify default example flow is rendered on canvas with 5 nodes connected
+
+- summary: Verify back navigation link returns to workflows page
+  label: rule-builder-back-navigation
+  priority: P2
+  tags: [rule-builder, navigation]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Click the "Workflows" back link with arrow at the top
+    - Verify redirect to "/workflows"
+    - Verify workflows page is displayed
+
+- summary: Verify admin can access and edit visual rule builder
+  label: rule-builder-admin-access
+  priority: P1
+  tags: [rule-builder, admin, access-control]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of admin
+    - Click "Workflows" in the left sidebar
+    - Verify "Visual rule builder" link is displayed
+    - Click "Visual rule builder" link
+    - Verify page heading "Visual rule builder" is displayed
+    - Verify "Save rule" button is displayed and enabled
+    - Verify rule editing controls are available
+
+- summary: Verify informational text describes the visual rule builder workflow
+  label: rule-builder-description-text
+  priority: P3
+  tags: [rule-builder, ui, documentation]
+  steps:
+    - Navigate to the application url
+    - Login with valid credentials of analyst
+    - Click "Workflows" in the left sidebar
+    - Click "Visual rule builder" link
+    - Verify descriptive text is displayed explaining the drag-and-drop workflow
+    - Verify text mentions IF, AND, and THEN operations
+    - Verify example is mentioned in the description
